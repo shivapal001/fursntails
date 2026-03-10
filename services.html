@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services – Fur N Tails Pet Grooming, Ghatkopar</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.services-full { background: var(--cream); }
+.svc-big-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+.svc-big-card {
+  background: var(--white); border-radius: var(--radius-lg);
+  overflow: hidden; transition: all .3s;
+  box-shadow: 0 4px 20px rgba(61,43,31,.07);
+}
+.svc-big-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.svc-img {
+  height: 180px; display: flex; align-items: center; justify-content: center;
+  font-size: 5rem; position: relative; overflow: hidden;
+}
+.svc-body { padding: 24px; }
+.svc-body h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--dark); margin-bottom: 8px; }
+.svc-body p { font-size: .86rem; color: var(--muted); line-height: 1.7; margin-bottom: 18px; }
+.svc-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.svc-tag { font-size: .72rem; font-weight: 600; padding: 4px 10px; border-radius: 50px; }
+.tag-green { background: rgba(37,211,102,.1); color: var(--sage); }
+.tag-peach { background: rgba(232,145,106,.12); color: var(--peach); }
+.tag-gold  { background: rgba(201,150,42,.1); color: var(--gold); }
+.svc-bott { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid var(--warm); }
+.svc-price-big { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--dark); }
+.svc-dur { font-size: .78rem; color: var(--muted); background: var(--warm); padding: 4px 12px; border-radius: 50px; }
+
+/* ── PET SHOP SECTION ── */
+.shop-section { background: var(--warm); }
+.shop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px; }
+.shop-item { background: var(--white); border-radius: 18px; padding: 24px; text-align: center; transition: all .3s; }
+.shop-item:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.shop-item .icon { font-size: 2.5rem; margin-bottom: 12px; display: block; }
+.shop-item h4 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--dark); margin-bottom: 4px; }
+.shop-item p { font-size: .78rem; color: var(--muted); }
+
+/* ── CERT BANNER ── */
+.cert-banner {
+  background: var(--dark); border-radius: var(--radius-lg);
+  padding: 44px; display: flex; align-items: center;
+  gap: 32px; margin: 0 5% 0;
+}
+.cert-icon { font-size: 4rem; flex-shrink: 0; }
+.cert-text h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--cream); margin-bottom: 8px; }
+.cert-text p { color: rgba(253,248,242,.65); font-size: .92rem; line-height: 1.7; }
+.cert-badge { margin-left: auto; text-align: center; flex-shrink: 0; }
+.cert-badge .big { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900; color: var(--gold); line-height: 1; }
+.cert-badge .sub { font-size: .72rem; color: rgba(253,248,242,.5); letter-spacing: .06em; text-transform: uppercase; }
+
+@media(max-width:768px){
+  .svc-big-grid { grid-template-columns: 1fr; }
+  .cert-banner { flex-direction: column; text-align: center; margin: 0 4%; }
+  .cert-badge { margin: 0 auto; }
+}
+@media(max-width:480px){
+  .svc-big-grid { gap: 18px; }
+  .cert-banner { padding: 28px 20px; margin: 0 16px; }
+  .shop-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<div id="page-loader">
+  <div class="loader-logo"><span class="loader-paw">🐾</span> Fur N Tails</div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  <div class="loader-dots"><div class="loader-dot"></div><div class="loader-dot"></div><div class="loader-dot"></div></div>
+</div>
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">🐾 Fur N Tails</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="team.html">Our Team</a></li>
+    <li><a href="reviews.html">Reviews</a></li>
+    <li><a href="contact.html" class="nav-cta">💬 Book Now</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">🏠 Home</a>
+  <a href="services.html">✂️ Services</a>
+  <a href="pricing.html">💰 Pricing</a>
+  <a href="team.html">👤 Our Team</a>
+  <a href="reviews.html">⭐ Reviews</a>
+  <a href="contact.html">💬 Book on WhatsApp</a>
+</div>
+
+<div class="page-banner">
+  <span class="page-banner-emoji">✂️</span>
+  <h1>Our <em>Services</em></h1>
+  <p>Professional grooming & premium pet products by an internationally certified groomer.</p>
+  <div class="breadcrumb"><a href="index.html">Home</a> › Services</div>
+</div>
+
+<!-- CERT BANNER -->
+<section style="padding:48px 0 0;">
+  <div class="cert-banner reveal">
+    <div class="cert-icon">🏅</div>
+    <div class="cert-text">
+      <h3>Internationally Certified & Trained Groomer</h3>
+      <p>Our groomer holds international certification and has trained with experts across the industry. Every pet receives professional, breed-appropriate grooming with a gentle touch.</p>
+    </div>
+    <div class="cert-badge">
+      <div class="big">4.7★</div>
+      <div class="sub">167 Google Reviews</div>
+    </div>
+  </div>
+</section>
+
+<!-- GROOMING SERVICES -->
+<section class="services-full">
+  <div class="section-header">
+    <div class="section-label">Grooming Services</div>
+    <h2 class="section-title">Expert Pet Grooming</h2>
+    <p class="section-desc">Every service tailored to your pet's breed, coat type and temperament.</p>
+  </div>
+  <div class="svc-big-grid">
+    <div class="svc-big-card reveal">
+      <div class="svc-img" style="background:linear-gradient(135deg,#F5ECD7,#F5C4AA);">✂️</div>
+      <div class="svc-body">
+        <h3>Full Grooming Package</h3>
+        <p>The complete experience — bath with premium shampoo, breed-specific haircut, blow dry, nail trim, ear cleaning & a finishing spritz. Your pet walks out looking & smelling amazing.</p>
+        <div class="svc-tags"><span class="svc-tag tag-green">Most Popular</span><span class="svc-tag tag-peach">90 min</span></div>
+        <div class="svc-bott"><span class="svc-price-big">₹799+</span><button class="btn btn-wa" style="padding:9px 18px;font-size:.84rem;" onclick="bookServiceWA('Full Grooming Package')">Book Now 💬</button></div>
+      </div>
+    </div>
+    <div class="svc-big-card reveal reveal-delay-1">
+      <div class="svc-img" style="background:linear-gradient(135deg,#E8F4EA,#A8C5AC);">🛁</div>
+      <div class="svc-body">
+        <h3>Bath & Brush</h3>
+        <p>Deep-cleansing medicated or regular shampoo, premium conditioner, blow dry and a thorough brush-out leaving your pet's coat fresh, clean and fluffy.</p>
+        <div class="svc-tags"><span class="svc-tag tag-green">45–60 min</span><span class="svc-tag tag-peach">All breeds</span></div>
+        <div class="svc-bott"><span class="svc-price-big">₹399+</span><button class="btn btn-wa" style="padding:9px 18px;font-size:.84rem;" onclick="bookServiceWA('Bath & Brush')">Book Now 💬</button></div>
+      </div>
+    </div>
+    <div class="svc-big-card reveal reveal-delay-2">
+      <div class="svc-img" style="background:linear-gradient(135deg,#FDF0E8,#E8916A);">💈</div>
+      <div class="svc-body">
+        <h3>Haircut & Styling</h3>
+        <p>Breed-specific cuts and custom styling by our internationally certified groomer. From teddy cuts to breed standards — precise, clean and show-ready.</p>
+        <div class="svc-tags"><span class="svc-tag tag-gold">Certified</span><span class="svc-tag tag-peach">60 min</span></div>
+        <div class="svc-bott"><span class="svc-price-big">₹499+</span><button class="btn btn-wa" style="padding:9px 18px;font-size:.84rem;" onclick="bookServiceWA('Haircut & Styling')">Book Now 💬</button></div>
+      </div>
+    </div>
+    <div class="svc-big-card reveal">
+      <div class="svc-img" style="background:linear-gradient(135deg,#E8F5E9,#7A9E7E);">🌿</div>
+      <div class="svc-body">
+        <h3>Tick & Flea Treatment</h3>
+        <p>Safe, gentle anti-tick and anti-flea medicated baths using vet-approved products. Keeps your pet pest-free, healthy and your home protected.</p>
+        <div class="svc-tags"><span class="svc-tag tag-green">Vet Approved</span><span class="svc-tag tag-peach">30 min</span></div>
+        <div class="svc-bott"><span class="svc-price-big">₹599+</span><button class="btn btn-wa" style="padding:9px 18px;font-size:.84rem;" onclick="bookServiceWA('Tick & Flea Treatment')">Book Now 💬</button></div>
+      </div>
+    </div>
+    <div class="svc-big-card reveal reveal-delay-1">
+      <div class="svc-img" style="background:linear-gradient(135deg,#FEF9EC,#C9962A);">💅</div>
+      <div class="svc-body">
+        <h3>Nail Trim & Filing</h3>
+        <p>Precise nail clipping and smooth filing to keep your pet comfortable, prevent scratching and promote healthy paw posture. Quick, gentle and stress-free.</p>
+        <div class="svc-tags"><span class="svc-tag tag-gold">Quick</span><span class="svc-tag tag-peach">15–20 min</span></div>
+        <div class="svc-bott"><span class="svc-price-big">₹149+</span><button class="btn btn-wa" style="padding:9px 18px;font-size:.84rem;" onclick="bookServiceWA('Nail Trim & Filing')">Book Now 💬</button></div>
+      </div>
+    </div>
+    <div class="svc-big-card reveal reveal-delay-2">
+      <div class="svc-img" style="background:linear-gradient(135deg,#F0F4FF,#8B5E3C);">💆</div>
+      <div class="svc-body">
+        <h3>De-Shedding Treatment</h3>
+        <p>Specialized de-shedding shampoo and conditioning treatment that removes loose undercoat, reduces shedding and leaves the coat healthy and manageable.</p>
+        <div class="svc-tags"><span class="svc-tag tag-green">Recommended</span><span class="svc-tag tag-peach">60 min</span></div>
+        <div class="svc-bott"><span class="svc-price-big">₹799+</span><button class="btn btn-wa" style="padding:9px 18px;font-size:.84rem;" onclick="bookServiceWA('De-Shedding Treatment')">Book Now 💬</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PET SHOP -->
+<section class="shop-section">
+  <div class="section-header center">
+    <div class="section-label">Pet Shop</div>
+    <h2 class="section-title">Everything Your Pet Needs</h2>
+    <p class="section-desc">Premium pet products, accessories and treats available in our store at Ghatkopar East.</p>
+  </div>
+  <div class="shop-grid">
+    <div class="shop-item reveal"><span class="icon">🦴</span><h4>Pet Food & Treats</h4><p>Premium brands for all breeds</p></div>
+    <div class="shop-item reveal reveal-delay-1"><span class="icon">🎀</span><h4>Collars & Leashes</h4><p>Stylish & durable options</p></div>
+    <div class="shop-item reveal reveal-delay-2"><span class="icon">🎾</span><h4>Toys & Accessories</h4><p>Fun for every pet personality</p></div>
+    <div class="shop-item reveal"><span class="icon">🧴</span><h4>Shampoos & Care</h4><p>Grooming products to take home</p></div>
+    <div class="shop-item reveal reveal-delay-1"><span class="icon">🛏️</span><h4>Beds & Crates</h4><p>Comfort for rest & travel</p></div>
+    <div class="shop-item reveal reveal-delay-2"><span class="icon">🩺</span><h4>Health & Supplements</h4><p>Vitamins, dewormers & more</p></div>
+  </div>
+  <p style="text-align:center;margin-top:28px;font-size:.88rem;color:var(--muted);">📍 Visit our store at Vasuki Building, near Somaiya College, Vidya Vihar East, Ghatkopar East — Open daily till 10 PM</p>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="nav-logo" style="color:var(--cream);">🐾 Fur N Tails</a><p>Ghatkopar's most trusted pet shop & grooming salon.</p><p class="footer-addr">📍 Shop No 2, Vasuki Building, near Somaiya College, Vidya Vihar East, Ghatkopar East, Mumbai 400077<br>📞 <a href="tel:07021156081" style="color:var(--peach-light);text-decoration:none;">070211 56081</a> · 🕙 Open till 10 PM</p></div>
+    <div class="footer-links"><h4>Services</h4><ul><li><a href="services.html">Full Grooming</a></li><li><a href="services.html">Bath & Brush</a></li><li><a href="services.html">Haircut & Styling</a></li><li><a href="services.html">Tick & Flea</a></li><li><a href="services.html">Nail Trim</a></li></ul></div>
+    <div class="footer-links"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="team.html">Our Team</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="contact.html">Book Now</a></li></ul></div>
+    <div class="footer-links"><h4>Connect</h4><ul><li><a href="contact.html">Book on WhatsApp</a></li><li><a href="https://www.instagram.com/furntails" target="_blank">Instagram</a></li><li><a href="https://www.facebook.com/furntails" target="_blank">Facebook</a></li><li><a href="https://maps.google.com/?q=Fur+N+Tails+Ghatkopar" target="_blank">Google Maps</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Fur N Tails. All rights reserved.</span><div class="social-links"><a href="https://www.instagram.com/furntails" target="_blank" class="social-link">📸</a><a href="https://www.facebook.com/furntails" target="_blank" class="social-link">📘</a></div></div>
+</footer>
+<div class="toast" id="toast"></div>
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<a href="https://wa.me/917021156081?text=Hi%20Fur%20N%20Tails!%20I%20want%20to%20book%20an%20appointment." target="_blank" class="wa-float">💬</a>
+<script src="main.js"></script>
+</body>
+</html>

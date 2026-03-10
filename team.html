@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Team – Fur N Tails Pet Grooming, Ghatkopar</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.team-hero-card {
+  background: var(--white); border-radius: var(--radius-lg);
+  overflow: hidden; box-shadow: var(--shadow-lg);
+  display: grid; grid-template-columns: 1fr 1.2fr;
+  max-width: 860px; margin: 0 auto;
+}
+.team-photo {
+  background: linear-gradient(135deg, var(--warm), var(--peach-light), var(--sage-light));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 7rem; min-height: 320px;
+}
+.team-info { padding: 40px; display: flex; flex-direction: column; justify-content: center; }
+.team-info .section-label { margin-bottom: 8px; }
+.team-info h2 { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--dark); margin-bottom: 6px; }
+.team-info .role { font-size: .9rem; color: var(--peach); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 18px; }
+.team-info p { font-size: .9rem; color: var(--muted); line-height: 1.75; margin-bottom: 20px; }
+.team-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+.t-badge { display: flex; align-items: center; gap: 6px; background: var(--warm); border-radius: 50px; padding: 7px 14px; font-size: .78rem; font-weight: 600; color: var(--dark); }
+
+/* values */
+.values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+.val-card { background: var(--white); border-radius: var(--radius); padding: 28px; text-align: center; transition: all .3s; }
+.val-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+.val-icon { font-size: 2.4rem; margin-bottom: 14px; display: block; }
+.val-card h4 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--dark); margin-bottom: 8px; }
+.val-card p { font-size: .84rem; color: var(--muted); line-height: 1.6; }
+
+/* staff strip */
+.staff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 22px; }
+.staff-card { background: var(--white); border-radius: var(--radius); padding: 28px; text-align: center; transition: all .3s; }
+.staff-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.staff-avatar { width: 90px; height: 90px; border-radius: 50%; background: linear-gradient(135deg, var(--peach-light), var(--sage-light)); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin: 0 auto 16px; border: 3px solid var(--sand); transition: border-color .3s; }
+.staff-card:hover .staff-avatar { border-color: var(--peach); }
+.staff-card h4 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--dark); margin-bottom: 4px; }
+.staff-card .role { font-size: .76rem; color: var(--peach); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+
+@media(max-width:768px) {
+  .team-hero-card { grid-template-columns: 1fr; }
+  .team-photo { min-height: 220px; font-size: 5rem; }
+  .team-info { padding: 28px; }
+}
+@media(max-width:480px) {
+  .team-info { padding: 22px 18px; }
+  .team-info h2 { font-size: 1.6rem; }
+  .values-grid { grid-template-columns: 1fr 1fr; }
+  .staff-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<div id="page-loader">
+  <div class="loader-logo"><span class="loader-paw">🐾</span> Fur N Tails</div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  <div class="loader-dots"><div class="loader-dot"></div><div class="loader-dot"></div><div class="loader-dot"></div></div>
+</div>
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">🐾 Fur N Tails</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="team.html">Our Team</a></li><li><a href="reviews.html">Reviews</a></li>
+    <li><a href="contact.html" class="nav-cta">💬 Book Now</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">🏠 Home</a><a href="services.html">✂️ Services</a><a href="pricing.html">💰 Pricing</a><a href="team.html">👤 Our Team</a><a href="reviews.html">⭐ Reviews</a><a href="contact.html">💬 Book on WhatsApp</a>
+</div>
+
+<div class="page-banner">
+  <span class="page-banner-emoji">👤</span>
+  <h1>Meet Our <em>Team</em></h1>
+  <p>Internationally certified professionals who treat every pet with the love and care they deserve.</p>
+  <div class="breadcrumb"><a href="index.html">Home</a> › Our Team</div>
+</div>
+
+<!-- MAIN GROOMER -->
+<section>
+  <div class="team-hero-card reveal">
+    <div class="team-photo">🧑‍🦱</div>
+    <div class="team-info">
+      <div class="section-label">Lead Groomer</div>
+      <h2>Sinha Sir</h2>
+      <div class="role">🏅 Internationally Certified & Trained Groomer</div>
+      <p>With international training and certification under his belt, Sinha Sir brings world-class grooming expertise to Ghatkopar. Known for his gentle approach, breed-specific knowledge, and genuine love for animals — he's the reason our pets come back wagging their tails!</p>
+      <p>His reviews speak for themselves: <em>"Thanks Sinha for grooming Ginger… best services!"</em></p>
+      <div class="team-badges">
+        <div class="t-badge">🏅 Internationally Certified</div>
+        <div class="t-badge">✂️ All Breeds</div>
+        <div class="t-badge">⭐ 4.7 Rated</div>
+        <div class="t-badge">❤️ Gentle Touch</div>
+      </div>
+      <a href="contact.html" class="btn btn-wa" style="width:fit-content;">💬 Book with Sinha Sir</a>
+    </div>
+  </div>
+</section>
+
+<!-- STAFF -->
+<section style="background:var(--warm);padding-top:60px;padding-bottom:60px;">
+  <div class="section-header center">
+    <div class="section-label">Our Team</div>
+    <h2 class="section-title">Friendly, Caring Staff</h2>
+    <p class="section-desc">Our entire team is trained to ensure every visit is a calm and positive experience for your pet.</p>
+  </div>
+  <div class="staff-grid" style="max-width:700px;margin:0 auto;">
+    <div class="staff-card reveal">
+      <div class="staff-avatar">🧑‍🦱</div>
+      <h4>Sinha Sir</h4>
+      <div class="role">Lead Groomer</div>
+    </div>
+    <div class="staff-card reveal reveal-delay-1">
+      <div class="staff-avatar" style="background:linear-gradient(135deg,#a8c5ac,#7a9e7e);">👩</div>
+      <h4>Shop Staff</h4>
+      <div class="role">Pet Shop & Care</div>
+    </div>
+    <div class="staff-card reveal reveal-delay-2">
+      <div class="staff-avatar" style="background:linear-gradient(135deg,#e8d5b7,#c9962a);">🧑</div>
+      <h4>Assistant Groomer</h4>
+      <div class="role">Grooming Support</div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section>
+  <div class="section-header center">
+    <div class="section-label">Our Promise</div>
+    <h2 class="section-title">What We Stand For</h2>
+    <p class="section-desc">Every decision we make is guided by the well-being of the pets in our care.</p>
+  </div>
+  <div class="values-grid">
+    <div class="val-card reveal"><span class="val-icon">❤️</span><h4>Genuine Love for Animals</h4><p>"Very customer and pet friendly environment. You can see how much they love animals." — Google Review</p></div>
+    <div class="val-card reveal reveal-delay-1"><span class="val-icon">🏅</span><h4>International Certification</h4><p>Our groomer is internationally trained & certified — bringing global standards of grooming to Ghatkopar.</p></div>
+    <div class="val-card reveal reveal-delay-2"><span class="val-icon">😊</span><h4>Polite & Professional</h4><p>"Best services… polite staff." Every member of our team is trained to be calm, patient and friendly.</p></div>
+    <div class="val-card reveal reveal-delay-3"><span class="val-icon">💰</span><h4>Reasonable & Honest</h4><p>"Price was reasonable and service was priceless." We believe great grooming shouldn't break the bank.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="nav-logo" style="color:var(--cream);">🐾 Fur N Tails</a><p>Ghatkopar's most trusted pet shop & grooming salon.</p><p class="footer-addr">📍 Shop No 2, Vasuki Building, near Somaiya College, Vidya Vihar East, Ghatkopar East, Mumbai 400077<br>📞 <a href="tel:07021156081" style="color:var(--peach-light);text-decoration:none;">070211 56081</a> · 🕙 Open till 10 PM</p></div>
+    <div class="footer-links"><h4>Services</h4><ul><li><a href="services.html">Full Grooming</a></li><li><a href="services.html">Bath & Brush</a></li><li><a href="services.html">Haircut & Styling</a></li><li><a href="services.html">Tick & Flea</a></li><li><a href="services.html">Nail Trim</a></li></ul></div>
+    <div class="footer-links"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="team.html">Our Team</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="contact.html">Book Now</a></li></ul></div>
+    <div class="footer-links"><h4>Connect</h4><ul><li><a href="contact.html">Book on WhatsApp</a></li><li><a href="https://www.instagram.com/furntails" target="_blank">Instagram</a></li><li><a href="https://www.facebook.com/furntails" target="_blank">Facebook</a></li><li><a href="https://maps.google.com/?q=Fur+N+Tails+Ghatkopar" target="_blank">Google Maps</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Fur N Tails. All rights reserved.</span><div class="social-links"><a href="https://www.instagram.com/furntails" target="_blank" class="social-link">📸</a><a href="https://www.facebook.com/furntails" target="_blank" class="social-link">📘</a></div></div>
+</footer>
+<div class="toast" id="toast"></div>
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<a href="https://wa.me/917021156081" target="_blank" class="wa-float">💬</a>
+<script src="main.js"></script>
+</body>
+</html>

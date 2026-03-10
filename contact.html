@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Now – Fur N Tails Pet Grooming, Ghatkopar</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 48px; align-items: start; }
+
+/* INFO SIDE */
+.contact-info-cards { display: flex; flex-direction: column; gap: 18px; }
+.info-card { background: var(--white); border-radius: var(--radius); padding: 22px; display: flex; align-items: flex-start; gap: 16px; transition: all .3s; box-shadow: 0 2px 12px rgba(61,43,31,.06); }
+.info-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.info-card-icon { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+.ic-green { background: rgba(37,211,102,.12); }
+.ic-peach { background: rgba(232,145,106,.12); }
+.ic-brown { background: rgba(139,94,60,.1); }
+.ic-gold  { background: rgba(201,150,42,.1); }
+.info-card-text h4 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--dark); margin-bottom: 4px; }
+.info-card-text p, .info-card-text a { font-size: .86rem; color: var(--muted); line-height: 1.6; text-decoration: none; }
+.info-card-text a:hover { color: var(--peach); }
+
+/* DIRECT BUTTONS */
+.direct-btns { display: flex; flex-direction: column; gap: 12px; margin-top: 6px; }
+.direct-btn {
+  display: flex; align-items: center; gap: 14px;
+  background: var(--white); border-radius: var(--radius); padding: 16px 20px;
+  text-decoration: none; transition: all .3s;
+  box-shadow: 0 2px 12px rgba(61,43,31,.06);
+  border: 2px solid transparent;
+}
+.direct-btn:hover { transform: translateX(6px); box-shadow: var(--shadow); }
+.direct-btn.wa { border-color: rgba(37,211,102,.3); }
+.direct-btn.wa:hover { border-color: var(--green); background: rgba(37,211,102,.04); }
+.direct-btn.call { border-color: rgba(139,94,60,.2); }
+.direct-btn.call:hover { border-color: var(--brown); background: var(--warm); }
+.direct-btn .db-icon { font-size: 1.6rem; }
+.direct-btn .db-text strong { display: block; font-size: .95rem; color: var(--dark); font-weight: 700; }
+.direct-btn .db-text span { font-size: .8rem; color: var(--muted); }
+.direct-btn .db-arrow { margin-left: auto; color: var(--muted); font-size: 1.1rem; }
+
+/* FORM CARD */
+.booking-card { background: var(--white); border-radius: var(--radius-lg); padding: 40px; box-shadow: var(--shadow-lg); }
+.booking-card-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--dark); margin-bottom: 6px; }
+.booking-card-sub { font-size: .82rem; color: var(--muted); margin-bottom: 28px; }
+.booking-card-sub strong { color: var(--dark); }
+
+/* MAP EMBED */
+.map-embed { border-radius: var(--radius); overflow: hidden; margin-top: 20px; box-shadow: var(--shadow); }
+.map-placeholder { background: linear-gradient(135deg, var(--warm), var(--sand)); height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border-radius: var(--radius); }
+.map-placeholder .map-icon { font-size: 3rem; }
+.map-placeholder p { font-size: .88rem; color: var(--muted); font-weight: 500; }
+.map-placeholder a { color: var(--brown); font-weight: 700; font-size: .9rem; text-decoration: none; }
+.map-placeholder a:hover { color: var(--peach); }
+
+/* HOURS TABLE */
+.hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; margin-top: 8px; }
+.hour-row { display: flex; justify-content: space-between; font-size: .82rem; padding: 4px 0; border-bottom: 1px solid var(--warm); }
+.hour-row:last-child { border: none; }
+.hour-day { color: var(--muted); }
+.hour-time { color: var(--dark); font-weight: 600; }
+.open-now { display: inline-flex; align-items: center; gap: 5px; font-size: .76rem; font-weight: 700; color: var(--sage); background: rgba(122,158,126,.12); padding: 3px 10px; border-radius: 50px; margin-left: 8px; }
+.open-now::before { content: '●'; font-size: .5rem; animation: blink 1.5s ease-in-out infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+@media(max-width:900px) { .contact-grid { grid-template-columns: 1fr; } }
+@media(max-width:480px) {
+  .booking-card { padding: 24px 18px; }
+  .contact-grid { gap: 32px; }
+  .info-card { padding: 18px 16px; }
+  .direct-btn { padding: 14px 16px; }
+}
+</style>
+</head>
+<body>
+<div id="page-loader">
+  <div class="loader-logo"><span class="loader-paw">🐾</span> Fur N Tails</div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  <div class="loader-dots"><div class="loader-dot"></div><div class="loader-dot"></div><div class="loader-dot"></div></div>
+</div>
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">🐾 Fur N Tails</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="team.html">Our Team</a></li><li><a href="reviews.html">Reviews</a></li>
+    <li><a href="contact.html" class="nav-cta">💬 Book Now</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">🏠 Home</a><a href="services.html">✂️ Services</a><a href="pricing.html">💰 Pricing</a><a href="team.html">👤 Our Team</a><a href="reviews.html">⭐ Reviews</a><a href="contact.html">💬 Book on WhatsApp</a>
+</div>
+
+<div class="page-banner">
+  <span class="page-banner-emoji">💬</span>
+  <h1>Book Your <em>Appointment</em></h1>
+  <p>Fill the form & your booking message goes directly on WhatsApp. Fast, easy, confirmed!</p>
+  <div class="breadcrumb"><a href="index.html">Home</a> › Book Now</div>
+</div>
+
+<section>
+  <div class="contact-grid">
+    <!-- LEFT: INFO -->
+    <div>
+      <!-- Direct Buttons -->
+      <div class="section-label" style="margin-bottom:14px;">Quick Contact</div>
+      <div class="direct-btns">
+        <a href="https://wa.me/917021156081?text=Hi%20Fur%20N%20Tails!%20I%20want%20to%20book%20an%20appointment." target="_blank" class="direct-btn wa reveal">
+          <span class="db-icon">💬</span>
+          <div class="db-text"><strong>Chat on WhatsApp</strong><span>+91 70211 56081 · Usually replies instantly</span></div>
+          <span class="db-arrow">→</span>
+        </a>
+        <a href="tel:07021156081" class="direct-btn call reveal reveal-delay-1">
+          <span class="db-icon">📞</span>
+          <div class="db-text"><strong>Call Us</strong><span>070211 56081 · Open till 10 PM daily</span></div>
+          <span class="db-arrow">→</span>
+        </a>
+        <a href="https://www.instagram.com/furntails" target="_blank" class="direct-btn reveal reveal-delay-2" style="border-color:rgba(232,145,106,.2);">
+          <span class="db-icon">📸</span>
+          <div class="db-text"><strong>Instagram</strong><span>@furntails · 2.6K+ followers</span></div>
+          <span class="db-arrow">→</span>
+        </a>
+      </div>
+
+      <!-- Info Cards -->
+      <div class="contact-info-cards" style="margin-top:24px;">
+        <div class="info-card reveal">
+          <div class="info-card-icon ic-peach">📍</div>
+          <div class="info-card-text">
+            <h4>Our Location</h4>
+            <p>Shop No 2, Vasuki Building, near Somaiya College, Vidya Vihar East, Ghatkopar East, Mumbai, Maharashtra 400077</p>
+            <a href="https://maps.google.com/?q=Fur+N+Tails+Ghatkopar+Mumbai" target="_blank">Open in Google Maps →</a>
+          </div>
+        </div>
+        <div class="info-card reveal reveal-delay-1">
+          <div class="info-card-icon ic-brown">🕙</div>
+          <div class="info-card-text">
+            <h4>Opening Hours <span class="open-now">Open Now</span></h4>
+            <div class="hours-grid">
+              <div class="hour-row"><span class="hour-day">Monday</span><span class="hour-time">10am – 10pm</span></div>
+              <div class="hour-row"><span class="hour-day">Tuesday</span><span class="hour-time">10am – 10pm</span></div>
+              <div class="hour-row"><span class="hour-day">Wednesday</span><span class="hour-time">10am – 10pm</span></div>
+              <div class="hour-row"><span class="hour-day">Thursday</span><span class="hour-time">10am – 10pm</span></div>
+              <div class="hour-row"><span class="hour-day">Friday</span><span class="hour-time">10am – 10pm</span></div>
+              <div class="hour-row"><span class="hour-day">Saturday</span><span class="hour-time">10am – 10pm</span></div>
+              <div class="hour-row"><span class="hour-day">Sunday</span><span class="hour-time">10am – 10pm</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="info-card reveal reveal-delay-2">
+          <div class="info-card-icon ic-gold">🗺️</div>
+          <div class="info-card-text">
+            <h4>Area Served</h4>
+            <p>Chembur East, Ghatkopar East, Vidya Vihar, and all nearby areas in Mumbai.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map -->
+      <div class="map-embed reveal" style="margin-top:24px;">
+        <div class="map-placeholder">
+          <span class="map-icon">🗺️</span>
+          <p>Near Somaiya College, Vidya Vihar East</p>
+          <a href="https://maps.google.com/?q=Fur+N+Tails+Ghatkopar+Mumbai" target="_blank">📍 Open Google Maps</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: FORM -->
+    <div class="booking-card reveal">
+      <div class="booking-card-title">📋 Book via WhatsApp</div>
+      <p class="booking-card-sub">Fill your details → tap the button → <strong>WhatsApp opens with your booking pre-filled!</strong> Our team confirms within minutes.</p>
+
+      <div class="form-row">
+        <div class="form-group"><label>Your Name *</label><input type="text" class="form-control" id="waName" placeholder="Rahul Sharma"></div>
+        <div class="form-group"><label>Pet's Name *</label><input type="text" class="form-control" id="waPet" placeholder="Bruno"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Breed</label><input type="text" class="form-control" id="waBreed" placeholder="Labrador Retriever"></div>
+        <div class="form-group">
+          <label>Pet Size</label>
+          <select class="form-control" id="waSize">
+            <option value="">Select size...</option>
+            <option>Small (under 10 kg)</option>
+            <option>Medium (10–25 kg)</option>
+            <option>Large (25 kg+)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Service Required *</label>
+        <select class="form-control" id="waService">
+          <option value="">Choose a service...</option>
+          <option>Full Grooming Package — ₹799+</option>
+          <option>Bath & Brush — ₹399+</option>
+          <option>Haircut & Styling — ₹499+</option>
+          <option>Tick & Flea Treatment — ₹599+</option>
+          <option>Nail Trim & Filing — ₹149+</option>
+          <option>De-Shedding Treatment — ₹799+</option>
+          <option>Deep Conditioning — ₹499+</option>
+          <option>Pet Shop / Accessories — Walk In</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Preferred Date *</label><input type="date" class="form-control" id="waDate"></div>
+        <div class="form-group">
+          <label>Preferred Time *</label>
+          <select class="form-control" id="waTime">
+            <option value="">Select time...</option>
+            <option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option>
+            <option>1:00 PM</option><option>2:00 PM</option><option>3:00 PM</option>
+            <option>4:00 PM</option><option>5:00 PM</option><option>6:00 PM</option>
+            <option>7:00 PM</option><option>8:00 PM</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label>Special Notes (optional)</label><textarea class="form-control" rows="3" id="waNotes" placeholder="Any allergies, behavioral notes, or special requests..."></textarea></div>
+
+      <button class="form-submit wa" onclick="sendToWhatsApp()">💬 Send Booking on WhatsApp</button>
+      <p style="text-align:center;font-size:.75rem;color:var(--muted);margin-top:10px;">WhatsApp opens with your details pre-filled ✅ • Walk-ins also welcome!</p>
+
+      <!-- Quick WA -->
+      <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--warm);text-align:center;">
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:12px;">Don't want to fill the form? Just message us directly!</p>
+        <a href="https://wa.me/917021156081?text=Hi%20Fur%20N%20Tails!%20I%20want%20to%20book%20an%20appointment.%20Please%20let%20me%20know%20availability%20🐾" target="_blank" class="btn btn-wa" style="width:100%;justify-content:center;">💬 Quick WhatsApp Message</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="nav-logo" style="color:var(--cream);">🐾 Fur N Tails</a><p>Ghatkopar's most trusted pet shop & grooming salon.</p><p class="footer-addr">📍 Shop No 2, Vasuki Building, near Somaiya College, Vidya Vihar East, Ghatkopar East, Mumbai 400077<br>📞 <a href="tel:07021156081" style="color:var(--peach-light);text-decoration:none;">070211 56081</a> · 🕙 Open till 10 PM</p></div>
+    <div class="footer-links"><h4>Services</h4><ul><li><a href="services.html">Full Grooming</a></li><li><a href="services.html">Bath & Brush</a></li><li><a href="services.html">Haircut & Styling</a></li><li><a href="services.html">Tick & Flea</a></li><li><a href="services.html">Nail Trim</a></li></ul></div>
+    <div class="footer-links"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="team.html">Our Team</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="contact.html">Book Now</a></li></ul></div>
+    <div class="footer-links"><h4>Connect</h4><ul><li><a href="contact.html">Book on WhatsApp</a></li><li><a href="https://www.instagram.com/furntails" target="_blank">Instagram</a></li><li><a href="https://www.facebook.com/furntails" target="_blank">Facebook</a></li><li><a href="https://maps.google.com/?q=Fur+N+Tails+Ghatkopar" target="_blank">Google Maps</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Fur N Tails. All rights reserved.</span><div class="social-links"><a href="https://www.instagram.com/furntails" target="_blank" class="social-link">📸</a><a href="https://www.facebook.com/furntails" target="_blank" class="social-link">📘</a></div></div>
+</footer>
+<div class="toast" id="toast"></div>
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<a href="https://wa.me/917021156081?text=Hi%20Fur%20N%20Tails!%20I%20want%20to%20book%20an%20appointment." target="_blank" class="wa-float">💬</a>
+<script src="main.js"></script>
+</body>
+</html>

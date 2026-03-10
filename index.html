@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fur N Tails – Pet Shop & Grooming Salon, Ghatkopar Mumbai</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* ── HOME-SPECIFIC ── */
+.hero {
+  min-height: 100vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center; gap: 48px;
+  padding: 100px 5% 60px;
+  position: relative; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 55% 60% at 70% 40%, rgba(232,145,106,.13) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 45% at 15% 70%, rgba(122,158,126,.1) 0%, transparent 60%);
+}
+.shape { position: absolute; border-radius: 50%; pointer-events: none; }
+.s1 { width:90px;height:90px;background:rgba(232,145,106,.12);top:14%;right:14%;animation:float 7s ease-in-out infinite; }
+.s2 { width:55px;height:55px;background:rgba(122,158,126,.18);top:55%;left:7%;animation:float 9s ease-in-out 2s infinite; }
+.s3 { width:130px;height:130px;background:rgba(201,150,42,.07);bottom:18%;right:28%;animation:float 8s ease-in-out 4s infinite;border-radius:30% 70% 70% 30%/30% 30% 70% 70%; }
+@keyframes float { 0%,100%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-18px) rotate(8deg)} }
+
+.hero-badge { display:inline-flex;align-items:center;gap:8px;background:var(--warm);border:1px solid var(--sand);color:var(--brown);font-size:.76rem;font-weight:700;padding:6px 14px;border-radius:50px;margin-bottom:22px;letter-spacing:.06em;text-transform:uppercase;animation:pageIn .6s .1s both; }
+.hero h1 { font-family:'Playfair Display',serif;font-size:clamp(2.6rem,5vw,4.2rem);font-weight:900;line-height:1.1;color:var(--dark);margin-bottom:18px;animation:pageIn .6s .2s both; }
+.hero h1 em { font-style:italic;color:var(--peach); }
+.hero-desc { font-size:1rem;color:var(--muted);line-height:1.75;max-width:430px;margin-bottom:32px;font-weight:300;animation:pageIn .6s .3s both; }
+.hero-actions { display:flex;gap:14px;flex-wrap:wrap;animation:pageIn .6s .4s both; }
+.hero-stats { display:flex;gap:28px;margin-top:40px;animation:pageIn .6s .5s both; flex-wrap:wrap; }
+.stat-num { font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:700;color:var(--dark); }
+.stat-label { font-size:.76rem;color:var(--muted);font-weight:500;letter-spacing:.03em; }
+
+.hero-visual { position:relative;display:flex;justify-content:center;align-items:center;animation:pageIn .8s .3s both; }
+.hero-card {
+  background:var(--white);border-radius:28px;padding:28px;
+  box-shadow:var(--shadow-lg);max-width:360px;width:100%;
+  position:relative;
+}
+.dog-box {
+  width:100%;height:200px;border-radius:18px;
+  background:linear-gradient(135deg,var(--warm),var(--peach-light),var(--sage-light));
+  display:flex;align-items:center;justify-content:center;
+  font-size:5.5rem;margin-bottom:18px;
+}
+.hero-card h3 { font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--dark);margin-bottom:4px; }
+.hero-card p { font-size:.84rem;color:var(--muted); }
+.hero-card-stars { color:var(--gold);font-size:.88rem;margin-top:8px; }
+.flt-badge {
+  position:absolute;background:var(--white);border-radius:14px;padding:11px 15px;
+  box-shadow:var(--shadow);display:flex;align-items:center;gap:9px;
+}
+.flt-badge-1 { top:-16px;right:-16px;animation:floatB 3s ease-in-out infinite; }
+.flt-badge-2 { bottom:16px;left:-24px;animation:floatB 3s ease-in-out 1.5s infinite; }
+@keyframes floatB { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+.flt-badge .icon { font-size:1.3rem; }
+.flt-badge .lbl { font-size:.68rem;color:var(--muted); }
+.flt-badge .val { font-size:.82rem;font-weight:600;color:var(--dark); }
+
+/* ── WHY US STRIP ── */
+.why-strip { background:var(--dark);padding:40px 5%;display:grid;grid-template-columns:repeat(4,1fr);gap:24px; }
+.why-item { text-align:center;color:rgba(253,248,242,.8); }
+.why-icon { font-size:2rem;margin-bottom:10px;display:block; }
+.why-item strong { display:block;font-size:.95rem;color:var(--cream);font-weight:600;margin-bottom:4px; }
+.why-item span { font-size:.8rem;opacity:.7; }
+
+/* ── SERVICES PREVIEW ── */
+.services-preview { background:var(--warm); }
+.services-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px; }
+.service-card {
+  background:var(--white);border-radius:22px;padding:28px 24px;
+  cursor:pointer;transition:all .3s;border:2px solid transparent;position:relative;overflow:hidden;
+}
+.service-card::before { content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(232,145,106,.08),transparent);opacity:0;transition:opacity .3s; }
+.service-card:hover { transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--peach-light); }
+.service-card:hover::before { opacity:1; }
+.svc-icon { font-size:2.2rem;width:58px;height:58px;background:var(--warm);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;transition:transform .3s;position:relative;z-index:1; }
+.service-card:hover .svc-icon { transform:scale(1.1) rotate(-5deg); }
+.service-card h3 { font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--dark);margin-bottom:7px;position:relative;z-index:1; }
+.service-card p { font-size:.84rem;color:var(--muted);line-height:1.6;margin-bottom:18px;position:relative;z-index:1; }
+.svc-footer { display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1; }
+.svc-price { font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--dark); }
+.svc-btn { font-size:.76rem;font-weight:700;color:var(--green);background:rgba(37,211,102,.1);border:none;padding:6px 14px;border-radius:50px;cursor:pointer;transition:all .2s; }
+.svc-btn:hover { background:var(--green);color:#fff; }
+
+/* ── HOW IT WORKS ── */
+.steps { display:grid;grid-template-columns:repeat(4,1fr);gap:32px;position:relative; }
+.steps::before { content:'';position:absolute;top:32px;left:12%;right:12%;height:2px;background:linear-gradient(to right,transparent,var(--sand),transparent);pointer-events:none; }
+.step { text-align:center; }
+.step-num { width:64px;height:64px;background:var(--dark);color:var(--cream);font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;transition:all .3s;position:relative;z-index:1; }
+.step:hover .step-num { background:var(--peach);transform:scale(1.1); }
+.step h3 { font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--dark);margin-bottom:7px; }
+.step p { font-size:.84rem;color:var(--muted);line-height:1.6; }
+
+/* ── CTA STRIP ── */
+.cta-strip {
+  background:linear-gradient(135deg,var(--peach),var(--brown));
+  padding:70px 5%;text-align:center;position:relative;overflow:hidden;
+}
+.cta-strip::before { content:'🐾';position:absolute;font-size:10rem;opacity:.06;right:4%;top:-20px;transform:rotate(-15deg);pointer-events:none; }
+.cta-strip h2 { font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.6rem);color:#fff;margin-bottom:12px; }
+.cta-strip p { color:rgba(255,255,255,.8);font-size:.98rem;margin-bottom:28px; }
+.cta-buttons { display:flex;gap:14px;justify-content:center;flex-wrap:wrap; }
+
+/* ── NEWSLETTER ── */
+.newsletter { background:var(--warm); }
+.nl-inner { background:var(--white);border-radius:var(--radius-lg);padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;box-shadow:var(--shadow); }
+.nl-form { display:flex;gap:12px;flex-wrap:wrap; }
+.nl-input { flex:1;min-width:200px;padding:13px 18px;border:2px solid var(--sand);border-radius:50px;font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s; }
+.nl-input:focus { border-color:var(--brown); }
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding:90px 4% 50px;}
+  .hero-visual{order:-1;}
+  .why-strip{grid-template-columns:1fr 1fr;}
+  .steps{grid-template-columns:1fr 1fr;}
+  .steps::before{display:none;}
+  .nl-inner{grid-template-columns:1fr;}
+}
+@media(max-width:480px){
+  .hero{padding:78px 16px 44px;gap:28px;}
+  .hero-content{text-align:center;}
+  .hero-desc{margin:0 auto 28px;}
+  .hero-actions{justify-content:center;flex-direction:column;}
+  .btn{width:100%;justify-content:center;}
+  .hero-stats{justify-content:center;}
+  .hero-card{max-width:100%;}
+  .dog-box{height:160px;font-size:4.5rem;}
+  .flt-badge-1{top:-10px;right:-8px;}
+  .flt-badge-2{bottom:10px;left:-8px;}
+  .why-strip{grid-template-columns:1fr 1fr;padding:32px 16px;gap:18px;}
+  .services-grid{grid-template-columns:1fr;}
+  .steps{grid-template-columns:1fr;gap:22px;}
+  .step{text-align:left;display:flex;align-items:flex-start;gap:14px;}
+  .step-num{width:52px;height:52px;font-size:1.2rem;flex-shrink:0;margin:0;}
+  .nl-inner{padding:28px 20px;}
+  .nl-form{flex-direction:column;}
+  .nl-input{min-width:unset;width:100%;}
+  .cta-buttons .btn{width:100%;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="page-loader">
+  <div class="loader-logo"><span class="loader-paw">🐾</span> Fur N Tails</div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  <div class="loader-dots"><div class="loader-dot"></div><div class="loader-dot"></div><div class="loader-dot"></div></div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">🐾 Fur N Tails</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="team.html">Our Team</a></li>
+    <li><a href="reviews.html">Reviews</a></li>
+    <li><a href="contact.html" class="nav-cta">💬 Book Now</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">🏠 Home</a>
+  <a href="services.html">✂️ Services</a>
+  <a href="pricing.html">💰 Pricing</a>
+  <a href="team.html">👤 Our Team</a>
+  <a href="reviews.html">⭐ Reviews</a>
+  <a href="contact.html">💬 Book on WhatsApp</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="shape s1"></div><div class="shape s2"></div><div class="shape s3"></div>
+  <div class="hero-content" style="position:relative;z-index:1;">
+    <div class="hero-badge">⭐ 4.7 Rating · 167 Google Reviews</div>
+    <h1>Ghatkopar's Most<br>Trusted <em>Pet Salon</em></h1>
+    <p class="hero-desc">Internationally certified grooming, premium pet products & a genuinely loving environment — all at one place in Vidya Vihar East, Mumbai.</p>
+    <div class="hero-actions">
+      <a href="contact.html" class="btn btn-wa">💬 Book via WhatsApp</a>
+      <a href="services.html" class="btn btn-outline">View Services</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">4.7★</div><div class="stat-label">Google Rating</div></div>
+      <div><div class="stat-num">167+</div><div class="stat-label">Happy Reviews</div></div>
+      <div><div class="stat-num">280+</div><div class="stat-label">Photos on Google</div></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="dog-box">🐶</div>
+      <h3>Full Grooming Package</h3>
+      <p>Bath · Haircut · Nail · Blowdry</p>
+      <div class="hero-card-stars">★★★★¾ 4.7 (167 reviews)</div>
+      <div class="flt-badge flt-badge-1">
+        <span class="icon">📍</span>
+        <div><div class="lbl">Location</div><div class="val">Ghatkopar, Mumbai</div></div>
+      </div>
+      <div class="flt-badge flt-badge-2">
+        <span class="icon">🕙</span>
+        <div><div class="lbl">Open Today</div><div class="val">Closes 10:00 PM</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<div class="why-strip">
+  <div class="why-item reveal"><span class="why-icon">🏆</span><strong>Internationally Certified</strong><span>Expert groomer, trained globally</span></div>
+  <div class="why-item reveal reveal-delay-1"><span class="why-icon">❤️</span><strong>Gentle & Loving</strong><span>Every pet treated like family</span></div>
+  <div class="why-item reveal reveal-delay-2"><span class="why-icon">💰</span><strong>Affordable Prices</strong><span>Priceless service, fair rates</span></div>
+  <div class="why-item reveal reveal-delay-3"><span class="why-icon">📍</span><strong>Ghatkopar East</strong><span>Near Somaiya College, easy access</span></div>
+</div>
+
+<!-- SERVICES PREVIEW -->
+<section class="services-preview">
+  <div class="section-header center">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-title">Our Popular Services</h2>
+    <p class="section-desc">From bath & groom to tick treatments — everything your fur baby needs under one roof.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal" onclick="bookServiceWA('Full Grooming Package')">
+      <div class="svc-icon">✂️</div><h3>Full Grooming Package</h3>
+      <p>Bath, breed-specific haircut, blow dry, nail trim, ear cleaning & finishing spray.</p>
+      <div class="svc-footer"><div class="svc-price">₹799+</div><button class="svc-btn">Book Now</button></div>
+    </div>
+    <div class="service-card reveal reveal-delay-1" onclick="bookServiceWA('Bath & Brush')">
+      <div class="svc-icon">🛁</div><h3>Bath & Brush</h3>
+      <p>Deep cleanse shampoo, conditioning, blow dry and full brush-out for a fresh finish.</p>
+      <div class="svc-footer"><div class="svc-price">₹399+</div><button class="svc-btn">Book Now</button></div>
+    </div>
+    <div class="service-card reveal reveal-delay-2" onclick="bookServiceWA('Tick & Flea Treatment')">
+      <div class="svc-icon">🌿</div><h3>Tick & Flea Treatment</h3>
+      <p>Safe, vet-approved medicated baths to keep your pet pest-free and comfortable.</p>
+      <div class="svc-footer"><div class="svc-price">₹599+</div><button class="svc-btn">Book Now</button></div>
+    </div>
+    <div class="service-card reveal reveal-delay-3" onclick="bookServiceWA('Haircut & Styling')">
+      <div class="svc-icon">💈</div><h3>Haircut & Styling</h3>
+      <p>Breed-specific cuts by our internationally certified groomer for a show-ready look.</p>
+      <div class="svc-footer"><div class="svc-price">₹499+</div><button class="svc-btn">Book Now</button></div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:36px;">
+    <a href="services.html" class="btn btn-primary">View All Services →</a>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section>
+  <div class="section-header center">
+    <div class="section-label">Process</div>
+    <h2 class="section-title">Book in 4 Simple Steps</h2>
+    <p class="section-desc">No app, no login — just WhatsApp booking in seconds.</p>
+  </div>
+  <div class="steps">
+    <div class="step reveal"><div class="step-num">1</div><div><h3>Fill the Form</h3><p>Enter pet details, choose service, pick date & time on our Contact page.</p></div></div>
+    <div class="step reveal reveal-delay-1"><div class="step-num">2</div><div><h3>Send on WhatsApp</h3><p>Tap the green button — message auto-fills & sends directly to our team.</p></div></div>
+    <div class="step reveal reveal-delay-2"><div class="step-num">3</div><div><h3>Get Confirmed</h3><p>We reply within minutes to confirm your slot via WhatsApp.</p></div></div>
+    <div class="step reveal reveal-delay-3"><div class="step-num">4</div><div><h3>Drop Off & Relax</h3><p>Bring your fur baby to our salon. We'll take it from there!</p></div></div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<div class="cta-strip">
+  <h2>Ready to Pamper Your Pet? 🐾</h2>
+  <p>Book an appointment in seconds via WhatsApp. Walk-ins welcome too!</p>
+  <div class="cta-buttons">
+    <a href="contact.html" class="btn btn-wa">💬 Book via WhatsApp</a>
+    <a href="tel:07021156081" class="btn" style="background:rgba(255,255,255,.15);color:#fff;border:2px solid rgba(255,255,255,.3);">📞 070211 56081</a>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="nl-inner reveal">
+    <div>
+      <div class="section-label">Stay Updated</div>
+      <h2 class="section-title" style="font-size:1.8rem;">Get ₹200 Off<br>Your First Visit</h2>
+      <p class="section-desc">Subscribe for pet care tips, exclusive offers & grooming reminders from Fur N Tails.</p>
+    </div>
+    <div>
+      <div class="nl-form">
+        <input type="email" class="nl-input" id="emailInput" placeholder="yourpet@email.com">
+        <button class="btn btn-primary" onclick="handleNewsletter()">Claim Discount 🐾</button>
+      </div>
+      <p style="font-size:.76rem;color:var(--muted);margin-top:10px;">No spam, unsubscribe anytime.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo" style="color:var(--cream);">🐾 Fur N Tails</a>
+      <p>Ghatkopar's most trusted pet shop & grooming salon. Internationally certified, professional & gentle.</p>
+      <p class="footer-addr">📍 Shop No 2, Vasuki Building, near Somaiya College,<br>Vidya Vihar East, Ghatkopar East, Mumbai 400077<br>🗺️ Serving: Chembur East & nearby areas<br>📞 <a href="tel:07021156081" style="color:var(--peach-light);text-decoration:none;">070211 56081</a><br>🕙 Open Daily · Till 10 PM</p>
+    </div>
+    <div class="footer-links">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="services.html">Full Grooming</a></li>
+        <li><a href="services.html">Bath & Brush</a></li>
+        <li><a href="services.html">Haircut & Styling</a></li>
+        <li><a href="services.html">Tick & Flea Treatment</a></li>
+        <li><a href="services.html">Nail Trim</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="team.html">Our Team</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="contact.html">Book Appointment</a></li>
+        <li><a href="https://www.instagram.com/furntails" target="_blank">Instagram</a></li>
+        <li><a href="https://www.facebook.com/furntails" target="_blank">Facebook</a></li>
+        <li><a href="https://maps.google.com/?q=Fur+N+Tails+Ghatkopar" target="_blank">Google Maps</a></li>
+        <li><a href="tel:07021156081">Call Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Fur N Tails Pet Shop & Grooming Salon. All rights reserved.</span>
+    <div class="social-links">
+      <a href="https://www.instagram.com/furntails" target="_blank" class="social-link">📸</a>
+      <a href="https://www.facebook.com/furntails" target="_blank" class="social-link">📘</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<a href="https://wa.me/917021156081?text=Hi%20Fur%20N%20Tails!%20I%20want%20to%20book%20an%20appointment." target="_blank" class="wa-float">💬</a>
+<script src="main.js"></script>
+</body>
+</html>

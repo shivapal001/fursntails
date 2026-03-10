@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reviews – Fur N Tails Pet Grooming, Ghatkopar</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* rating summary */
+.rating-summary {
+  background: var(--white); border-radius: var(--radius-lg);
+  padding: 40px; display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 48px; align-items: center;
+  box-shadow: var(--shadow); max-width: 720px; margin: 0 auto 56px;
+}
+.rating-big { text-align: center; }
+.rating-num { font-family: 'Playfair Display', serif; font-size: 5rem; font-weight: 900; color: var(--dark); line-height: 1; }
+.rating-stars { color: var(--gold); font-size: 1.5rem; margin: 6px 0; letter-spacing: 2px; }
+.rating-count { font-size: .84rem; color: var(--muted); }
+.rating-bars { display: flex; flex-direction: column; gap: 10px; }
+.bar-row { display: flex; align-items: center; gap: 12px; font-size: .84rem; }
+.bar-label { width: 14px; color: var(--muted); font-weight: 600; text-align: right; }
+.bar-track { flex: 1; height: 8px; background: var(--warm); border-radius: 4px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--gold); border-radius: 4px; transition: width 1s ease; }
+.bar-count { width: 24px; color: var(--muted); font-size: .78rem; }
+
+/* review grid */
+.reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+.rev-card { background: var(--white); border-radius: var(--radius); padding: 28px; transition: all .3s; }
+.rev-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.rev-stars { color: var(--gold); font-size: .95rem; margin-bottom: 14px; }
+.rev-text { font-size: .9rem; color: var(--muted); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+.rev-author { display: flex; align-items: center; gap: 12px; }
+.rev-avatar { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--dark); flex-shrink: 0; }
+.rev-name { font-weight: 600; font-size: .88rem; color: var(--dark); }
+.rev-meta { font-size: .76rem; color: var(--muted); }
+.google-badge { display: inline-flex; align-items: center; gap: 4px; font-size: .7rem; background: rgba(66,133,244,.1); color: #4285F4; padding: 2px 8px; border-radius: 50px; font-weight: 600; margin-top: 4px; }
+
+/* leave review cta */
+.review-cta {
+  background: linear-gradient(135deg, var(--dark), var(--brown));
+  border-radius: var(--radius-lg); padding: 48px;
+  text-align: center; color: var(--cream);
+}
+.review-cta h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 12px; }
+.review-cta p { color: rgba(253,248,242,.7); font-size: .95rem; margin-bottom: 28px; }
+
+@media(max-width:640px) {
+  .rating-summary { grid-template-columns: 1fr; gap: 28px; text-align: center; }
+  .bar-row { font-size: .78rem; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .review-cta { padding: 32px 20px; }
+}
+</style>
+</head>
+<body>
+<div id="page-loader">
+  <div class="loader-logo"><span class="loader-paw">🐾</span> Fur N Tails</div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  <div class="loader-dots"><div class="loader-dot"></div><div class="loader-dot"></div><div class="loader-dot"></div></div>
+</div>
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">🐾 Fur N Tails</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="team.html">Our Team</a></li><li><a href="reviews.html">Reviews</a></li>
+    <li><a href="contact.html" class="nav-cta">💬 Book Now</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">🏠 Home</a><a href="services.html">✂️ Services</a><a href="pricing.html">💰 Pricing</a><a href="team.html">👤 Our Team</a><a href="reviews.html">⭐ Reviews</a><a href="contact.html">💬 Book on WhatsApp</a>
+</div>
+
+<div class="page-banner">
+  <span class="page-banner-emoji">⭐</span>
+  <h1>What Pet Parents <em>Say</em></h1>
+  <p>167 real Google reviews from verified pet owners in Ghatkopar & nearby areas.</p>
+  <div class="breadcrumb"><a href="index.html">Home</a> › Reviews</div>
+</div>
+
+<section>
+  <!-- RATING SUMMARY -->
+  <div class="rating-summary reveal">
+    <div class="rating-big">
+      <div class="rating-num">4.7</div>
+      <div class="rating-stars">★★★★★</div>
+      <div class="rating-count">167 Google Reviews</div>
+    </div>
+    <div class="rating-bars">
+      <div class="bar-row"><span class="bar-label">5</span><div class="bar-track"><div class="bar-fill" style="width:75%"></div></div><span class="bar-count">126</span></div>
+      <div class="bar-row"><span class="bar-label">4</span><div class="bar-track"><div class="bar-fill" style="width:18%;background:var(--sage)"></div></div><span class="bar-count">30</span></div>
+      <div class="bar-row"><span class="bar-label">3</span><div class="bar-track"><div class="bar-fill" style="width:5%;background:var(--peach)"></div></div><span class="bar-count">8</span></div>
+      <div class="bar-row"><span class="bar-label">2</span><div class="bar-track"><div class="bar-fill" style="width:1%;background:var(--brown)"></div></div><span class="bar-count">2</span></div>
+      <div class="bar-row"><span class="bar-label">1</span><div class="bar-track"><div class="bar-fill" style="width:1%;background:#ccc"></div></div><span class="bar-count">1</span></div>
+    </div>
+  </div>
+
+  <!-- REVIEWS GRID -->
+  <div class="section-header">
+    <div class="section-label">Customer Reviews</div>
+    <h2 class="section-title">Real Reviews from Google</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="rev-card reveal">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"Thanks Sinha for grooming Ginger… best services, polite staff. My dog was treated with so much care and love. Will definitely keep coming back!"</p>
+      <div class="rev-author">
+        <div class="rev-avatar" style="background:linear-gradient(135deg,#F5C4AA,#E8916A);">R</div>
+        <div><div class="rev-name">Riya D.</div><div class="rev-meta">🐕 Ghatkopar <span class="google-badge">✔ Google</span></div></div>
+      </div>
+    </div>
+    <div class="rev-card reveal reveal-delay-1">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"Price was reasonable and service was priceless — thank you! My pet came out looking absolutely adorable. The staff is so gentle and caring."</p>
+      <div class="rev-author">
+        <div class="rev-avatar" style="background:linear-gradient(135deg,#A8C5AC,#7A9E7E);">A</div>
+        <div><div class="rev-name">Amit K.</div><div class="rev-meta">🐶 Vidya Vihar East <span class="google-badge">✔ Google</span></div></div>
+      </div>
+    </div>
+    <div class="rev-card reveal reveal-delay-2">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"Very customer and pet friendly environment. You can see how much they love animals. Our dog is always happy to visit — that says it all!"</p>
+      <div class="rev-author">
+        <div class="rev-avatar" style="background:linear-gradient(135deg,#E8D5B7,#C9962A);">S</div>
+        <div><div class="rev-name">Sneha M.</div><div class="rev-meta">🐾 Chembur <span class="google-badge">✔ Google</span></div></div>
+      </div>
+    </div>
+    <div class="rev-card reveal">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"Excellent grooming service! My Cocker Spaniel came out looking amazing. They were patient with him and handled him very gently. Highly recommended!"</p>
+      <div class="rev-author">
+        <div class="rev-avatar" style="background:linear-gradient(135deg,#FDF8F2,#8B5E3C);">P</div>
+        <div><div class="rev-name">Pooja T.</div><div class="rev-meta">🐶 Ghatkopar East <span class="google-badge">✔ Google</span></div></div>
+      </div>
+    </div>
+    <div class="rev-card reveal reveal-delay-1">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"The best pet salon in Ghatkopar area. Sinha sir is very knowledgeable. My German Shepherd came out looking like a completely different dog — so beautiful!"</p>
+      <div class="rev-author">
+        <div class="rev-avatar" style="background:linear-gradient(135deg,#E8F4EA,#7A9E7E);">V</div>
+        <div><div class="rev-name">Vikram S.</div><div class="rev-meta">🦮 German Shepherd owner <span class="google-badge">✔ Google</span></div></div>
+      </div>
+    </div>
+    <div class="rev-card reveal reveal-delay-2">
+      <div class="rev-stars">★★★★☆</div>
+      <p class="rev-text">"Really good place! My Labrador got a great bath and haircut. Prices are very reasonable for the quality of work. Will definitely be a regular customer."</p>
+      <div class="rev-author">
+        <div class="rev-avatar" style="background:linear-gradient(135deg,#F5ECD7,#E8916A);">N</div>
+        <div><div class="rev-name">Neha R.</div><div class="rev-meta">🐕 Labrador owner <span class="google-badge">✔ Google</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEAVE A REVIEW CTA -->
+  <div class="review-cta reveal" style="margin-top:56px;">
+    <h3>Visited Us Recently? 🐾</h3>
+    <p>We'd love to hear about your experience! Your review helps other pet parents find us and helps us grow.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+      <a href="https://g.co/kgs/furntails" target="_blank" class="btn" style="background:var(--gold);color:#fff;padding:13px 24px;">⭐ Leave a Google Review</a>
+      <a href="contact.html" class="btn btn-wa">💬 Book Your Visit</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="nav-logo" style="color:var(--cream);">🐾 Fur N Tails</a><p>Ghatkopar's most trusted pet shop & grooming salon.</p><p class="footer-addr">📍 Shop No 2, Vasuki Building, near Somaiya College, Vidya Vihar East, Ghatkopar East, Mumbai 400077<br>📞 <a href="tel:07021156081" style="color:var(--peach-light);text-decoration:none;">070211 56081</a> · 🕙 Open till 10 PM</p></div>
+    <div class="footer-links"><h4>Services</h4><ul><li><a href="services.html">Full Grooming</a></li><li><a href="services.html">Bath & Brush</a></li><li><a href="services.html">Haircut & Styling</a></li><li><a href="services.html">Tick & Flea</a></li><li><a href="services.html">Nail Trim</a></li></ul></div>
+    <div class="footer-links"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="team.html">Our Team</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="contact.html">Book Now</a></li></ul></div>
+    <div class="footer-links"><h4>Connect</h4><ul><li><a href="contact.html">Book on WhatsApp</a></li><li><a href="https://www.instagram.com/furntails" target="_blank">Instagram</a></li><li><a href="https://www.facebook.com/furntails" target="_blank">Facebook</a></li><li><a href="https://maps.google.com/?q=Fur+N+Tails+Ghatkopar" target="_blank">Google Maps</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Fur N Tails. All rights reserved.</span><div class="social-links"><a href="https://www.instagram.com/furntails" target="_blank" class="social-link">📸</a><a href="https://www.facebook.com/furntails" target="_blank" class="social-link">📘</a></div></div>
+</footer>
+<div class="toast" id="toast"></div>
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<a href="https://wa.me/917021156081" target="_blank" class="wa-float">💬</a>
+<script src="main.js"></script>
+</body>
+</html>
